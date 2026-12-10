@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KALA.SEDUH — Specialty Coffee &amp; Slow Bar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1614'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23F6F3EC' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KALA.SEDUH — Specialty Coffee & Slow Bar" />
+  <meta property="og:description" content="Kedai kopi spesialti dan slow bar dengan biji Arabika Nusantara sangrai mingguan, suasana tenang untuk bekerja, dan pastry panggang harian." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="description" content="KALA.SEDUH — Kedai kopi spesialti dan slow bar dengan biji Arabika Nusantara sangrai mingguan, suasana tenang untuk bekerja, dan pastry panggang harian." />
+
+  <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            bg: 'var(--bg-primary)',
+            surface: 'var(--surface-elevated)',
+            subtle: 'var(--surface-subtle)',
+            ink: 'var(--text-primary)',
+            muted: 'var(--text-secondary)',
+            accent: 'var(--accent-primary)',
+            sage: 'var(--accent-secondary)',
+            line: 'var(--border-color)',
+          },
+          transitionTimingFunction: {
+            editorial: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Prevent Flash of Unstyled Theme -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('kala-seduh-theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* =====================================================================
+       1. SEMANTIC DESIGN TOKENS (LIGHT & DARK MODE)
+    ====================================================================== */
+    :root {
+      --bg-primary: #F6F3EC;
+      --surface-elevated: #FFFFFF;
+      --surface-subtle: #EDE7DC;
+      --text-primary: #1A1614;
+      --text-secondary: #574F49;
+      --accent-primary: #9C4A2B;
+      --accent-secondary: #2E473B;
+      --border-color: #DFD7C8;
+      --header-bg: rgba(246, 243, 236, 0.86);
+      --scrim-bg: rgba(26, 22, 20, 0.56);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #14110F;
+      --surface-elevated: #1E1A17;
+      --surface-subtle: #28221E;
+      --text-primary: #F4EFE6;
+      --text-secondary: #B8AFA6;
+      --accent-primary: #D47752;
+      --accent-secondary: #5C8A74;
+      --border-color: #352E28;
+      --header-bg: rgba(20, 17, 15, 0.86);
+      --scrim-bg: rgba(0, 0, 0, 0.72);
+    }
+
+    /* Base Document Styling */
+    html {
+      scroll-padding-top: 88px;
+    }
+
+    section[id] {
+      scroll-margin-top: 88px;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-x: hidden;
+    }
+
+    /* Subtle Paper Grain Overlay */
+    .paper-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Editorial Typography Helpers */
+    .font-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    /* High-Contrast Keyboard Focus Rings */
+    :focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
+    }
+
+    /* Sticky Glassmorphic Header */
+    .glass-header {
+      background-color: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Smooth Non-Jitter Image Scale */
+    .img-zoom {
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.03);
+    }
+
+    /* Slide-Over Drawer & Modal Transitions */
+    .drawer-backdrop {
+      background-color: var(--scrim-bg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .modal-panel {
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-backdrop.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Toast Notification */
+    .toast-pill {
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast-pill.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Strict Reduced Motion Compliance */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .group:hover .img-zoom {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="paper-grain bg-bg text-ink selection:bg-accent selection:text-white">
+
+  <!-- =====================================================================
+       1. STICKY NAVIGATION BAR
+  ====================================================================== -->
+  <header class="glass-header sticky top-0 z-40 w-full border-b border-line">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand Wordmark -->
+      <a href="#" class="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-1 font-editorial text-2xl tracking-tight text-ink sm:text-3xl">
+        <span>KALA<span class="text-accent">.</span>SEDUH</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Navigasi Utama" class="hidden items-center gap-1 md:flex">
+        <a href="#menu" class="inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium text-muted transition-colors hover:bg-subtle hover:text-ink">
+          Menu
+        </a>
+        <a href="#cerita" class="inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium text-muted transition-colors hover:bg-subtle hover:text-ink">
+          Cerita Kami
+        </a>
+        <a href="#suasana" class="inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium text-muted transition-colors hover:bg-subtle hover:text-ink">
+          Suasana
+        </a>
+        <a href="#lokasi" class="inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium text-muted transition-colors hover:bg-subtle hover:text-ink">
+          Lokasi
+        </a>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle, Cart Button, Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <!-- Theme Toggle Button (44x44px) -->
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Ubah tema terang atau gelap"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:bg-subtle"
+        >
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" aria-hidden="true" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+
+        <!-- Cart / Pesanan Button (min 44px height) -->
+        <button
+          id="open-cart-btn"
+          type="button"
+          aria-label="Buka keranjang pesanan"
+          class="relative inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-white"
+        >
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="hidden sm:inline">Pesanan</span>
+          <span
+            id="cart-count-badge"
+            aria-live="polite"
+            class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-accent px-1.5 font-mono text-[11px] font-semibold text-white"
+          >
+            0
+          </span>
+        </button>
+
+        <!-- Mobile Hamburger Button (44x44px) -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:bg-subtle md:hidden"
+        >
+          <svg id="menu-open-icon" aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <line x1="4" y1="16" x2="20" y2="16" />
+          </svg>
+          <svg id="menu-close-icon" aria-hidden="true" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden border-t border-line bg-bg px-4 py-4 md:hidden">
+      <nav aria-label="Navigasi Mobile" class="flex flex-col gap-1.5">
+        <a href="#menu" class="mobile-nav-link flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium text-ink hover:bg-subtle">
+          <span>Menu &amp; Pre-Order</span>
+          <svg aria-hidden="true" class="h-4 w-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+        </a>
+        <a href="#cerita" class="mobile-nav-link flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium text-ink hover:bg-subtle">
+          <span>Temukan Seduhanmu</span>
+          <svg aria-hidden="true" class="h-4 w-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+        </a>
+        <a href="#suasana" class="mobile-nav-link flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium text-ink hover:bg-subtle">
+          <span>Suasana &amp; Fasilitas</span>
+          <svg aria-hidden="true" class="h-4 w-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+        </a>
+        <a href="#lokasi" class="mobile-nav-link flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium text-ink hover:bg-subtle">
+          <span>Reservasi &amp; Lokasi</span>
+          <svg aria-hidden="true" class="h-4 w-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. ASYMMETRIC EDITORIAL HERO SECTION
+    ====================================================================== -->
+    <section class="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:px-8 lg:pt-20">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+
+        <!-- Left Column: Copy & Dual CTAs -->
+        <div class="lg:col-span-7">
+          <!-- Status Pill -->
+          <div class="mb-6 inline-flex min-h-[36px] items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-1.5 font-mono text-xs font-medium tracking-wide text-ink">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-600"></span>
+            </span>
+            <span>BUKA HARI INI &middot; 07:00 &ndash; 22:00 WIB</span>
+          </div>
+
+          <!-- Editorial Headline -->
+          <h1 class="font-editorial text-5xl leading-[1.05] text-ink sm:text-6xl lg:text-[4.5rem]">
+            Seduhan Pelan untuk
+            <span class="italic text-accent">Hari yang Panjang.</span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="mt-6 max-w-prose text-base leading-relaxed text-muted sm:text-lg">
+            Kedai kopi spesialti dan slow bar lokal yang merayakan biji Arabika single-origin Nusantara. Disangrai segar setiap minggu dalam batch kecil untuk menjaga karakter rasa yang jujur di setiap cangkir.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <a href="#menu" class="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-3 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-white">
+              <span>Lihat Menu &amp; Pesan</span>
+              <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+
+            <a href="#lokasi" class="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-line bg-surface px-7 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-subtle">
+              <svg aria-hidden="true" class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>Reservasi Meja</span>
+            </a>
+          </div>
+
+          <!-- Clean Horizontal Metrics Strip -->
+          <div class="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6 sm:max-w-lg">
+            <div>
+              <p class="font-mono text-sm font-semibold text-ink sm:text-base">100%</p>
+              <p class="mt-0.5 text-xs text-muted">Arabika Nusantara</p>
+            </div>
+            <div class="border-l border-line pl-4">
+              <p class="font-mono text-sm font-semibold text-ink sm:text-base">Mingguan</p>
+              <p class="mt-0.5 text-xs text-muted">Fresh Small-Batch</p>
+            </div>
+            <div class="border-l border-line pl-4">
+              <p class="font-mono text-sm font-semibold text-accent sm:text-base">4.9 / 5.0</p>
+              <p class="mt-0.5 text-xs text-muted">620+ Ulasan Tamu</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Asymmetric Visual Composition + Floating Roast Card -->
+        <div class="relative lg:col-span-5">
+          <div class="overflow-hidden rounded-3xl border border-line bg-surface p-3">
+            <div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-subtle">
+              <img
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85"
+                alt="Barista menyeduh kopi manual brew di slow bar KALA.SEDUH"
+                class="h-full w-full object-cover object-center"
+                loading="eager"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EDE7DC/574F49?text=KALA.SEDUH+Slow+Bar';"
+              />
+
+              <!-- Floating Roast of the Week Card -->
+              <div class="absolute inset-x-3 bottom-3 rounded-2xl border border-line/60 bg-surface/95 p-4 backdrop-blur-md">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">Roast of the Week</span>
+                  <span class="rounded-full bg-subtle px-2.5 py-0.5 font-mono text-[11px] text-muted">Batch #48</span>
+                </div>
+                <p class="mt-1.5 font-editorial text-2xl leading-tight text-ink">Gayo Honey Process</p>
+                <p class="mt-1 font-mono text-xs text-muted">Notes: Caramel &middot; Mandarin &middot; Brown Sugar</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. INTERACTIVE MENU & PRE-ORDER SECTION
+    ====================================================================== -->
+    <section id="menu" class="border-t border-line bg-subtle/40 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header & Accessible Filter Tabs -->
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent">Kurasi Harian</p>
+            <h2 class="mt-2 font-editorial text-4xl text-ink sm:text-5xl">
+              Menu &amp; <span class="italic">Pre-Order</span>
+            </h2>
+          </div>
+
+          <!-- Category Filter Tablist (min 44px touch targets) -->
+          <div role="tablist" aria-label="Filter kategori menu" class="flex flex-wrap gap-2">
+            <button type="button" role="tab" aria-selected="true" data-category="Semua" class="menu-tab inline-flex min-h-[44px] items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-bg transition-colors">
+              Semua
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="Signature" class="menu-tab inline-flex min-h-[44px] items-center justify-center rounded-full border border-line bg-surface px-5 py-2 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink">
+              Signature
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="Manual Brew" class="menu-tab inline-flex min-h-[44px] items-center justify-center rounded-full border border-line bg-surface px-5 py-2 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink">
+              Manual Brew
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="Non-Kopi" class="menu-tab inline-flex min-h-[44px] items-center justify-center rounded-full border border-line bg-surface px-5 py-2 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink">
+              Non-Kopi
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="Pastry" class="menu-tab inline-flex min-h-[44px] items-center justify-center rounded-full border border-line bg-surface px-5 py-2 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink">
+              Pastry
+            </button>
+          </div>
+        </div>
+
+        <!-- Menu Grid (Rendered dynamically via JS) -->
+        <div id="menu-grid" class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Menu cards injected here -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. INTERACTIVE "TEMUKAN SEDUHANMU" (QUICK TASTE MATCHER)
+    ====================================================================== -->
+    <section id="cerita" class="border-t border-line bg-bg py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="overflow-hidden rounded-3xl border border-line bg-surface p-6 sm:p-10 lg:p-12">
+          <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+
+            <!-- Left: Preference Selectors -->
+            <div class="lg:col-span-7">
+              <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent">Panduan Barista</p>
+              <h2 class="mt-2 font-editorial text-4xl text-ink sm:text-5xl">
+                Temukan <span class="italic">Seduhanmu</span>
+              </h2>
+              <p class="mt-3 max-w-prose text-sm leading-relaxed text-muted sm:text-base">
+                Bingung memilih minuman hari ini? Pilih karakter rasa dan suhu favoritmu, kami pilihkan cangkir paling pas dari bar kami.
+              </p>
+
+              <!-- Preference 1: Rasa -->
+              <div class="mt-7">
+                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-muted">1. Karakter Rasa</p>
+                <div class="mt-3 flex flex-wrap gap-2.5" role="group" aria-label="Pilih karakter rasa">
+                  <button type="button" data-flavor="creamy" aria-pressed="true" class="taste-flavor-btn inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-bg transition-colors">
+                    Creamy &amp; Manis
+                  </button>
+                  <button type="button" data-flavor="fruity" aria-pressed="false" class="taste-flavor-btn inline-flex min-h-[44px] items-center rounded-full border border-line bg-bg px-5 py-2 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink">
+                    Fruity &amp; Segar
+                  </button>
+                  <button type="button" data-flavor="bold" aria-pressed="false" class="taste-flavor-btn inline-flex min-h-[44px] items-center rounded-full border border-line bg-bg px-5 py-2 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink">
+                    Bold &amp; Pahit
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preference 2: Suhu -->
+              <div class="mt-6">
+                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-muted">2. Suhu Penyajian</p>
+                <div class="mt-3 flex flex-wrap gap-2.5" role="group" aria-label="Pilih suhu penyajian">
+                  <button type="button" data-temp="dingin" aria-pressed="true" class="taste-temp-btn inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-bg transition-colors">
+                    Dingin (Iced)
+                  </button>
+                  <button type="button" data-temp="panas" aria-pressed="false" class="taste-temp-btn inline-flex min-h-[44px] items-center rounded-full border border-line bg-bg px-5 py-2 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink">
+                    Panas (Hot)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Instant Recommendation Card -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl border border-line bg-subtle/60 p-6">
+                <div class="flex items-center justify-between border-b border-line pb-3">
+                  <span class="font-mono text-xs font-semibold uppercase tracking-wider text-sage">Rekomendasi Untukmu</span>
+                  <span id="matcher-price" class="font-mono text-sm font-semibold text-ink">Rp26.000</span>
+                </div>
+
+                <h3 id="matcher-title" class="mt-4 font-editorial text-3xl text-ink">Kopi Susu Kala</h3>
+                <p id="matcher-notes" class="mt-1 font-mono text-xs text-accent">Gula Aren Organik &middot; Espresso House Blend &middot; Susu Segar</p>
+                <p id="matcher-desc" class="mt-3 text-sm leading-relaxed text-muted">
+                  Perpaduan seimbang antara espresso medium-dark roast dengan manis lembut gula aren organik dan tekstur creamy yang nyaman diminum kapan saja.
+                </p>
+
+                <button
+                  id="matcher-add-btn"
+                  type="button"
+                  data-item-id="kopi-susu-kala"
+                  class="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-white"
+                >
+                  <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                  <span>Tambah ke Pesanan</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. BENTO GRID "SUASANA & FASILITAS"
+    ====================================================================== -->
+    <section id="suasana" class="border-t border-line bg-subtle/40 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent">Ruang &amp; Pengalaman</p>
+          <h2 class="mt-2 font-editorial text-4xl text-ink sm:text-5xl">
+            Suasana &amp; <span class="italic">Fasilitas</span>
+          </h2>
+          <p class="mt-3 text-base text-muted">
+            Dirancang untuk obrolan tenang, fokus kerja tanpa gangguan, hingga menikmati ritme seduh manual di bar.
+          </p>
+        </div>
+
+        <!-- Asymmetric Bento Grid -->
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-12">
+
+          <!-- Bento 1: WFC Friendly (Large Visual Card) -->
+          <article class="group relative overflow-hidden rounded-3xl border border-line bg-surface p-6 md:col-span-7 sm:p-8">
+            <div class="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+              <div class="sm:col-span-6">
+                <div class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-subtle text-accent">
+                  <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                    <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                    <line x1="12" y1="20" x2="12.01" y2="20" />
+                  </svg>
+                </div>
+                <h3 class="mt-5 font-editorial text-3xl text-ink">WFC Friendly &amp; Stopkontak Tiap Meja</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">
+                  Koneksi Wi-Fi fiber 150 Mbps stabil, meja kayu ergonomis, serta soket listrik tersedia di setiap sudut ruang indoor ber-AC.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-muted">
+                  <span class="rounded-full border border-line px-3 py-1">150 Mbps Wi-Fi</span>
+                  <span class="rounded-full border border-line px-3 py-1">Ruang Tenang</span>
+                </div>
+              </div>
+              <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-subtle sm:col-span-6">
+                <img
+                  src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=85"
+                  alt="Interior kafe minimalis kayu hangat KALA.SEDUH"
+                  loading="lazy"
+                  class="img-zoom h-full w-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/EDE7DC/574F49?text=Interior+WFC';"
+                />
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 2: Slow Bar Experience -->
+          <article class="flex flex-col justify-between rounded-3xl border border-line bg-surface p-6 md:col-span-5 sm:p-8">
+            <div>
+              <div class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-subtle text-accent">
+                <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                  <line x1="6" y1="1" x2="6" y2="4" />
+                  <line x1="10" y1="1" x2="10" y2="4" />
+                  <line x1="14" y1="1" x2="14" y2="4" />
+                </svg>
+              </div>
+              <h3 class="mt-5 font-editorial text-3xl text-ink">Slow Bar Experience</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Duduk langsung di depan meja bar, berbincang santai dengan brewer kami mengenai rasio seduh, suhu air, dan profil rasa biji pilihan.
+              </p>
+            </div>
+            <p class="mt-6 border-t border-line pt-4 font-mono text-xs text-muted">
+              V60 &middot; Kalita Wave &middot; Aeropress &middot; Origami
+            </p>
+          </article>
+
+          <!-- Bento 3: Biji Kopi Nusantara -->
+          <article class="flex flex-col justify-between rounded-3xl border border-line bg-surface p-6 md:col-span-5 sm:p-8">
+            <div>
+              <div class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-subtle text-sage">
+                <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </div>
+              <h3 class="mt-5 font-editorial text-3xl text-ink">Biji Kopi Nusantara</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Bermitra langsung dengan petani dan prosesor lokal dari dataran tinggi Aceh Gayo, Kintamani Bali, hingga Toraja Sapan.
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-4 font-mono text-[11px] text-ink">
+              <span class="rounded-full bg-subtle px-3 py-1">Gayo Aceh</span>
+              <span class="rounded-full bg-subtle px-3 py-1">Kintamani</span>
+              <span class="rounded-full bg-subtle px-3 py-1">Toraja</span>
+            </div>
+          </article>
+
+          <!-- Bento 4: Outdoor Courtyard Teduh -->
+          <article class="group overflow-hidden rounded-3xl border border-line bg-surface p-6 md:col-span-7 sm:p-8">
+            <div class="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+              <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-subtle sm:col-span-6">
+                <img
+                  src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85"
+                  alt="Area halaman outdoor teduh dengan tanaman hijau"
+                  loading="lazy"
+                  class="img-zoom h-full w-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/EDE7DC/574F49?text=Outdoor+Courtyard';"
+                />
+              </div>
+              <div class="sm:col-span-6">
+                <div class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-subtle text-sage">
+                  <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22v-9" />
+                    <path d="M12 13C7 13 4 9.5 4 5c4.5 0 8 3 8 8z" />
+                    <path d="M12 13c5 0 8-3.5 8-8-4.5 0-8 3-8 8z" />
+                  </svg>
+                </div>
+                <h3 class="mt-5 font-editorial text-3xl text-ink">Outdoor Courtyard Teduh</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">
+                  Halaman belakang semi-terbuka yang dikelilingi tanaman tropis. Nyaman untuk menikmati kopi sore, membaca buku, atau bersantai bersama hewan peliharaan.
+                </p>
+                <p class="mt-4 font-mono text-xs text-sage">Pet-Friendly Area &middot; Smoking Allowed</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. RESERVATION & LOCATION SECTION (SPLIT LAYOUT)
+    ====================================================================== -->
+    <section id="lokasi" class="border-t border-line bg-bg py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+
+          <!-- Left Column: Table Reservation Form -->
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent">Reservasi Meja</p>
+            <h2 class="mt-2 font-editorial text-4xl text-ink sm:text-5xl">
+              Amankan <span class="italic">Sudut Favoritmu</span>
+            </h2>
+            <p class="mt-3 max-w-prose text-sm leading-relaxed text-muted sm:text-base">
+              Datang bersama tim atau ingin duduk di depan slow bar saat akhir pekan? Isi form singkat ini untuk konfirmasi cepat melalui WhatsApp.
+            </p>
+
+            <form id="reservation-form" class="mt-8 space-y-5 rounded-3xl border border-line bg-surface p-6 sm:p-8" novalidate>
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="res-name" class="block text-sm font-semibold text-ink">Nama Lengkap <span class="text-accent">*</span></label>
+                  <input
+                    id="res-name"
+                    type="text"
+                    required
+                    placeholder="Contoh: Nadya Putri"
+                    class="mt-2 min-h-[48px] w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:bg-surface"
+                  />
+                  <p id="res-name-error" class="mt-1.5 hidden text-xs font-medium text-accent">Mohon masukkan nama Anda terlebih dahulu.</p>
+                </div>
+
+                <div>
+                  <label for="res-guests" class="block text-sm font-semibold text-ink">Jumlah Tamu</label>
+                  <select
+                    id="res-guests"
+                    class="mt-2 min-h-[48px] w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-ink focus:border-accent focus:bg-surface"
+                  >
+                    <option value="1 Orang">1 Orang (Solo / WFC)</option>
+                    <option value="2 Orang" selected>2 Orang</option>
+                    <option value="3–4 Orang">3–4 Orang</option>
+                    <option value="5–8 Orang">5–8 Orang (Grup)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="res-datetime" class="block text-sm font-semibold text-ink">Tanggal &amp; Jam <span class="text-accent">*</span></label>
+                  <input
+                    id="res-datetime"
+                    type="text"
+                    required
+                    placeholder="Contoh: Sabtu, 16:00 WIB"
+                    class="mt-2 min-h-[48px] w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:bg-surface"
+                  />
+                  <p id="res-datetime-error" class="mt-1.5 hidden text-xs font-medium text-accent">Mohon isi rencana tanggal dan jam kedatangan.</p>
+                </div>
+
+                <div>
+                  <label for="res-area" class="block text-sm font-semibold text-ink">Pilihan Area</label>
+                  <select
+                    id="res-area"
+                    class="mt-2 min-h-[48px] w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-ink focus:border-accent focus:bg-surface"
+                  >
+                    <option value="Indoor AC (WFC Friendly)">Indoor AC (WFC Friendly)</option>
+                    <option value="Outdoor Courtyard">Outdoor Courtyard</option>
+                    <option value="Slow Bar Counter">Slow Bar Counter</option>
+                  </select>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-white"
+              >
+                <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+                <span>Kirim Reservasi via WhatsApp</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Column: Editorial Location Card -->
+          <div class="flex flex-col justify-center lg:col-span-5">
+            <div class="rounded-3xl border border-line bg-surface p-6 sm:p-8">
+              <div class="flex items-center gap-2.5">
+                <svg aria-hidden="true" class="h-5 w-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Lokasi Kedai</span>
+              </div>
+
+              <h3 class="mt-4 font-editorial text-3xl text-ink">Kemang Timur, Jakarta Selatan</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Jl. Kemang Timur No. 42, Bangka, Mampang Prapatan, Jakarta Selatan 12730.
+              </p>
+
+              <!-- Opening Hours Table -->
+              <div class="mt-6 space-y-2.5 border-y border-line py-5 font-mono text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-muted">Senin &ndash; Jumat</span>
+                  <span class="font-semibold text-ink">07:00 &ndash; 22:00 WIB</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-muted">Sabtu &ndash; Minggu</span>
+                  <span class="font-semibold text-ink">07:30 &ndash; 23:00 WIB</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-muted">Last Order Kitchen</span>
+                  <span class="font-semibold text-accent">21:15 WIB</span>
+                </div>
+              </div>
+
+              <!-- Facilities Chips -->
+              <div class="mt-5 flex flex-wrap gap-2 text-xs font-medium text-muted">
+                <span class="rounded-full bg-subtle px-3 py-1">Parkir Mobil &amp; Motor</span>
+                <span class="rounded-full bg-subtle px-3 py-1">Mushola Bersih</span>
+                <span class="rounded-full bg-subtle px-3 py-1">QRIS &amp; Cashless</span>
+              </div>
+
+              <!-- Google Maps CTA -->
+              <a
+                href="https://maps.google.com/?q=Jl.+Kemang+Timur+No.+42+Jakarta+Selatan"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-line bg-bg px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-subtle"
+              >
+                <span>Buka di Google Maps</span>
+                <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. CLEAN EDITORIAL FOOTER
+  ====================================================================== -->
+  <footer class="border-t border-line bg-surface py-12">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div>
+        <a href="#" class="font-editorial text-2xl tracking-tight text-ink">
+          KALA<span class="text-accent">.</span>SEDUH
+        </a>
+        <p class="mt-1 text-xs text-muted">
+          Seduhan pelan, biji kopi Nusantara, dan ruang jeda di tengah kota.
+        </p>
+      </div>
+
+      <!-- Social Links (44x44px touch targets) -->
+      <div class="flex items-center gap-2">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram KALA.SEDUH" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink hover:bg-subtle">
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </a>
+        <a href="mailto:halo@kalaseduh.id" aria-label="Email KALA.SEDUH" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink hover:bg-subtle">
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-8 max-w-7xl border-t border-line px-4 pt-6 text-xs text-muted sm:px-6 lg:px-8">
+      <p>&copy; 2026 KALA.SEDUH Coffee &amp; Slow Bar. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SLIDE-OVER CART & WHATSAPP CHECKOUT DRAWER
+  ====================================================================== -->
+  <div id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" class="drawer-backdrop fixed inset-0 z-50 flex justify-end">
+    <div class="drawer-panel flex h-full w-full max-w-md flex-col border-l border-line bg-bg shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between border-b border-line px-6 py-4">
+        <h2 id="cart-title" class="font-editorial text-2xl text-ink">Pesanan Kamu</h2>
+        <button id="close-cart-btn" type="button" aria-label="Tutup keranjang pesanan" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink hover:bg-subtle">
+          <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Cart Footer: Order Options & WhatsApp Checkout -->
+      <div class="border-t border-line bg-surface px-6 py-5">
+        <div class="space-y-3">
+          <div>
+            <label for="cart-customer-name" class="block text-xs font-semibold uppercase tracking-wider text-muted">Nama Pemesan</label>
+            <input
+              id="cart-customer-name"
+              type="text"
+              placeholder="Contoh: Bima"
+              class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line bg-bg px-3.5 py-2 text-sm text-ink placeholder:text-muted/60 focus:border-accent"
+            />
+          </div>
+
+          <!-- Dine-in / Pickup Toggle -->
+          <div class="grid grid-cols-2 gap-2" role="group" aria-label="Tipe pesanan">
+            <button type="button" data-order-type="Dine-In" aria-pressed="true" class="order-type-btn min-h-[44px] rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-bg transition-colors">
+              Dine-In (Makan di Tempat)
+            </button>
+            <button type="button" data-order-type="Pickup" aria-pressed="false" class="order-type-btn min-h-[44px] rounded-xl border border-line bg-bg px-3 py-2 text-xs font-semibold text-muted transition-colors hover:border-ink hover:text-ink">
+              Pickup (Ambil Sendiri)
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between border-t border-line pt-4">
+          <span class="text-sm font-medium text-muted">Total Estimasi</span>
+          <span id="cart-total-price" class="font-mono text-lg font-semibold text-ink">Rp0</span>
+        </div>
+
+        <button
+          id="checkout-wa-btn"
+          type="button"
+          class="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+          <span>Pesan via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       WHATSAPP PREVIEW MODAL (FOR ORDER & RESERVATION DEMO)
+  ====================================================================== -->
+  <div id="wa-preview-modal" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title" class="drawer-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="modal-panel w-full max-w-md rounded-3xl border border-line bg-surface p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-line pb-3">
+        <h3 id="wa-modal-title" class="font-editorial text-2xl text-ink">Pratinjau Pesan WhatsApp</h3>
+        <button id="close-wa-modal-btn" type="button" aria-label="Tutup pratinjau" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-bg text-ink hover:bg-subtle">
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <pre id="wa-preview-text" class="mt-4 max-h-60 overflow-y-auto whitespace-pre-wrap rounded-2xl border border-line bg-bg p-4 font-sans text-xs leading-relaxed text-ink"></pre>
+
+      <div class="mt-5 flex flex-col gap-2.5 sm:flex-row">
+        <a
+          id="wa-direct-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-white"
+        >
+          <span>Buka WhatsApp</span>
+          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </a>
+        <button
+          id="wa-copy-btn"
+          type="button"
+          class="inline-flex min-h-[48px] items-center justify-center rounded-full border border-line bg-bg px-5 py-3 text-sm font-semibold text-ink hover:bg-subtle"
+        >
+          Salin Pesan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Floating Toast Notification -->
+  <div id="toast-notification" role="status" aria-live="polite" class="toast-pill fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full border border-line bg-ink px-5 py-2.5 text-xs font-medium text-bg shadow-lg">
+    Ditambahkan ke pesanan
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: MENU, TASTE MATCHER, CART, RESERVATION & THEME
+  ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const WA_NUMBER = '6281234567890';
+
+      // 1. Curated Indonesian Cafe Menu Dataset
+      const MENU_ITEMS = [
+        {
+          id: 'kopi-susu-kala',
+          name: 'Kopi Susu Kala',
+          category: 'Signature',
+          price: 26000,
+          notes: ['Gula Aren', 'Creamy'],
+          image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 'espresso-tonic-yuzu',
+          name: 'Espresso Tonic Yuzu',
+          category: 'Signature',
+          price: 32000,
+          notes: ['Citrus', 'Sparkling'],
+          image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 'v60-gayo-wine',
+          name: 'V60 Gayo Wine',
+          category: 'Manual Brew',
+          price: 34000,
+          notes: ['Berry', 'Winey'],
+          image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 'japanese-iced-brew',
+          name: 'Japanese Iced Brew',
+          category: 'Manual Brew',
+          price: 32000,
+          notes: ['Floral', 'Crisp'],
+          image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 'matcha-uji',
+          name: 'Matcha Uji Ceremonial',
+          category: 'Non-Kopi',
+          price: 34000,
+          notes: ['Umami', 'Oat Milk'],
+          image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 'butter-croissant',
+          name: 'Butter Croissant',
+          category: 'Pastry',
+          price: 28000,
+          notes: ['Flaky', 'French Butter'],
+          image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 'burnt-basque',
+          name: 'Burnt Basque Cheesecake',
+          category: 'Pastry',
+          price: 38000,
+          notes: ['Caramelized', 'Soft Center'],
+          image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 'pain-au-chocolat',
+          name: 'Pain au Chocolat',
+          category: 'Pastry',
+          price: 30000,
+          notes: ['Dark Choco', 'Warm'],
+          image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80',
+        },
+      ];
+
+      // Taste Matcher Matrix
+      const TASTE_MATRIX = {
+        'creamy-dingin': {
+          id: 'kopi-susu-kala',
+          title: 'Kopi Susu Kala (Iced)',
+          price: 26000,
+          notes: 'Gula Aren Organik · Espresso House Blend · Susu Segar',
+          desc: 'Perpaduan seimbang antara espresso medium-dark roast dengan manis lembut gula aren organik dan tekstur creamy yang nyaman diminum kapan saja.',
+        },
+        'creamy-panas': {
+          id: 'matcha-uji',
+          title: 'Matcha Uji Ceremonial (Hot)',
+          price: 34000,
+          notes: 'Ceremonial Grade · Umami · Steamed Milk',
+          desc: 'Bubuk matcha Uji Jepang yang dikocok manual dengan chasen, menghasilkan aroma teh hijau hangat yang lembut dan menenangkan.',
+        },
+        'fruity-dingin': {
+          id: 'espresso-tonic-yuzu',
+          title: 'Espresso Tonic Yuzu',
+          price: 32000,
+          notes: 'Double Shot · Yuzu Citrus · Tonic Water',
+          desc: 'Sensasi segar berkilau dari perpaduan espresso aromatik, ekstrak jeruk yuzu, dan air tonik dingin untuk mengembalikan fokus di siang hari.',
+        },
+        'fruity-panas': {
+          id: 'v60-gayo-wine',
+          title: 'V60 Gayo Wine (Hot)',
+          price: 34000,
+          notes: 'Aceh Gayo · Berry · Clean Aftertaste',
+          desc: 'Seduhan manual perlahan yang menonjolkan keasaman buah beri yang manis dan aroma fermentasi anggur khas dataran tinggi Gayo.',
+        },
+        'bold-dingin': {
+          id: 'japanese-iced-brew',
+          title: 'Japanese Iced Brew',
+          price: 32000,
+          notes: 'Flash Chilled · Dark Cocoa · Crisp Finish',
+          desc: 'Diseduh panas langsung di atas es batu kristal untuk mengunci aroma kopi yang tegas namun tetap bersih dan menyegarkan.',
+        },
+        'bold-panas': {
+          id: 'v60-gayo-wine',
+          title: 'V60 Gayo Wine (Hot)',
+          price: 34000,
+          notes: 'Single Origin · Medium Roast · Rich Body',
+          desc: 'Pilihan tepat untuk pencinta kopi hitam murni tanpa gula yang menghargai karakter asli biji Arabika Nusantara.',
+        },
+      };
+
+      // State
+      let cart = [];
+      let activeOrderType = 'Dine-In';
+      let selectedFlavor = 'creamy';
+      let selectedTemp = 'dingin';
+
+      // Helper: Format Rupiah
+      function formatIDR(num) {
+        return 'Rp' + num.toLocaleString('id-ID');
+      }
+
+      // Helper: Show Toast
+      const toastEl = document.getElementById('toast-notification');
+      let toastTimer = null;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+        }, 2200);
+      }
+
+      // =====================================================================
+      // THEME TOGGLE (LIGHT / DARK)
+      // =====================================================================
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const iconMoon = document.getElementById('icon-moon');
+      const iconSun = document.getElementById('icon-sun');
+
+      function syncThemeIcons() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        iconMoon.classList.toggle('hidden', isDark);
+        iconSun.classList.toggle('hidden', !isDark);
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.setItem('kala-seduh-theme', 'light'); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('kala-seduh-theme', 'dark'); } catch (e) {}
+        }
+        syncThemeIcons();
+      });
+      syncThemeIcons();
+
+      // =====================================================================
+      // MENU RENDERING & CATEGORY FILTER
+      // =====================================================================
+      const menuGrid = document.getElementById('menu-grid');
+      const menuTabs = document.querySelectorAll('.menu-tab');
+
+      function renderMenu(category = 'Semua') {
+        const items = category === 'Semua'
+          ? MENU_ITEMS
+          : MENU_ITEMS.filter((item) => item.category === category);
+
+        menuGrid.innerHTML = items
+          .map((item) => `
+            <article class="group flex flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-3 transition-colors">
+              <div>
+                <div class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-subtle">
+                  <img
+                    src="${item.image}"
+                    alt="${item.name}"
+                    loading="lazy"
+                    class="img-zoom h-full w-full object-cover"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x450/EDE7DC/574F49?text=${encodeURIComponent(item.name)}';"
+                  />
+                  <span class="absolute left-2.5 top-2.5 rounded-full bg-surface/90 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink backdrop-blur-sm">
+                    ${item.category}
+                  </span>
+                </div>
+
+                <div class="px-1.5 pt-4">
+                  <div class="flex flex-wrap gap-1.5">
+                    ${item.notes.map((n) => `<span class="rounded-full bg-subtle px-2.5 py-0.5 font-mono text-[10px] text-muted">${n}</span>`).join('')}
+                  </div>
+                  <h3 class="mt-2.5 font-editorial text-2xl leading-tight text-ink">${item.name}</h3>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between border-t border-line px-1.5 pt-3">
+                <span class="font-mono text-sm font-semibold text-ink">${formatIDR(item.price)}</span>
+                <button
+                  type="button"
+                  data-add-id="${item.id}"
+                  class="add-to-cart-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-subtle px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-bg"
+                >
+                  <svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                  <span>Tambah</span>
+                </button>
+              </div>
+            </article>
+          `)
+          .join('');
+      }
+
+      menuTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const cat = tab.getAttribute('data-category');
+          menuTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'menu-tab inline-flex min-h-[44px] items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-bg transition-colors'
+              : 'menu-tab inline-flex min-h-[44px] items-center justify-center rounded-full border border-line bg-surface px-5 py-2 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink';
+          });
+          renderMenu(cat);
+        });
+      });
+
+      // =====================================================================
+      // INTERACTIVE TASTE MATCHER
+      // =====================================================================
+      const flavorBtns = document.querySelectorAll('.taste-flavor-btn');
+      const tempBtns = document.querySelectorAll('.taste-temp-btn');
+      const matcherTitle = document.getElementById('matcher-title');
+      const matcherPrice = document.getElementById('matcher-price');
+      const matcherNotes = document.getElementById('matcher-notes');
+      const matcherDesc = document.getElementById('matcher-desc');
+      const matcherAddBtn = document.getElementById('matcher-add-btn');
+
+      function updateTasteMatcher() {
+        const rec = TASTE_MATRIX[`${selectedFlavor}-${selectedTemp}`];
+        if (!rec) return;
+        matcherTitle.textContent = rec.title;
+        matcherPrice.textContent = formatIDR(rec.price);
+        matcherNotes.textContent = rec.notes;
+        matcherDesc.textContent = rec.desc;
+        matcherAddBtn.setAttribute('data-item-id', rec.id);
+      }
+
+      flavorBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedFlavor = btn.getAttribute('data-flavor');
+          flavorBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'taste-flavor-btn inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-bg transition-colors'
+              : 'taste-flavor-btn inline-flex min-h-[44px] items-center rounded-full border border-line bg-bg px-5 py-2 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink';
+          });
+          updateTasteMatcher();
+        });
+      });
+
+      tempBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTemp = btn.getAttribute('data-temp');
+          tempBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'taste-temp-btn inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-bg transition-colors'
+              : 'taste-temp-btn inline-flex min-h-[44px] items-center rounded-full border border-line bg-bg px-5 py-2 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink';
+          });
+          updateTasteMatcher();
+        });
+      });
+
+      matcherAddBtn.addEventListener('click', () => {
+        addToCart(matcherAddBtn.getAttribute('data-item-id'));
+      });
+
+      // =====================================================================
+      // CART LOGIC & SLIDE-OVER DRAWER
+      // =====================================================================
+      const cartDrawer = document.getElementById('cart-drawer');
+      const openCartBtn = document.getElementById('open-cart-btn');
+      const closeCartBtn = document.getElementById('close-cart-btn');
+      const cartCountBadge = document.getElementById('cart-count-badge');
+      const cartItemsContainer = document.getElementById('cart-items-container');
+      const cartTotalPrice = document.getElementById('cart-total-price');
+      const checkoutWaBtn = document.getElementById('checkout-wa-btn');
+      const cartCustomerName = document.getElementById('cart-customer-name');
+      const orderTypeBtns = document.querySelectorAll('.order-type-btn');
+
+      function addToCart(itemId) {
+        const item = MENU_ITEMS.find((m) => m.id === itemId);
+        if (!item) return;
+
+        const existing = cart.find((c) => c.id === itemId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ ...item, qty: 1 });
+        }
+        renderCart();
+        showToast(`${item.name} ditambahkan ke pesanan`);
+      }
+
+      function updateQty(itemId, delta) {
+        const idx = cart.findIndex((c) => c.id === itemId);
+        if (idx === -1) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) {
+          cart.splice(idx, 1);
+        }
+        renderCart();
+      }
+
+      function renderCart() {
+        try { localStorage.setItem('kala-seduh-cart', JSON.stringify(cart)); } catch (e) {}
+        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        cartCountBadge.textContent = String(totalItems);
+        cartTotalPrice.textContent = formatIDR(totalPrice);
+        checkoutWaBtn.disabled = cart.length === 0;
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = `
+            <div class="flex h-full flex-col items-center justify-center py-12 text-center">
+              <div class="flex h-14 w-14 items-center justify-center rounded-full bg-subtle text-muted">
+                <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+              </div>
+              <p class="mt-4 font-editorial text-2xl text-ink">Keranjang masih kosong</p>
+              <p class="mt-1 text-xs text-muted">Pilih kopi atau pastry favoritmu dari menu terlebih dahulu.</p>
+            </div>
+          `;
+          return;
+        }
+
+        cartItemsContainer.innerHTML = `
+          <ul class="space-y-4">
+            ${cart.map((item) => `
+              <li class="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-3.5">
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold text-ink">${item.name}</p>
+                  <p class="mt-0.5 font-mono text-xs text-muted">${formatIDR(item.price)}</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-qty-id="${item.id}" data-delta="-1" aria-label="Kurangi ${item.name}" class="cart-qty-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-bg text-ink hover:bg-subtle">
+                    <svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                  </button>
+                  <span class="w-6 text-center font-mono text-sm font-semibold text-ink">${item.qty}</span>
+                  <button type="button" data-qty-id="${item.id}" data-delta="1" aria-label="Tambah ${item.name}" class="cart-qty-btn inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-bg text-ink hover:bg-subtle">
+                    <svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                  </button>
+                </div>
+              </li>
+            `).join('')}
+          </ul>
+        `;
+      }
+
+      menuGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.add-to-cart-btn');
+        if (btn) addToCart(btn.getAttribute('data-add-id'));
+      });
+
+      cartItemsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cart-qty-btn');
+        if (btn) {
+          updateQty(btn.getAttribute('data-qty-id'), Number(btn.getAttribute('data-delta')));
+        }
+      });
+
+      orderTypeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeOrderType = btn.getAttribute('data-order-type');
+          orderTypeBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'order-type-btn min-h-[44px] rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-bg transition-colors'
+              : 'order-type-btn min-h-[44px] rounded-xl border border-line bg-bg px-3 py-2 text-xs font-semibold text-muted transition-colors hover:border-ink hover:text-ink';
+          });
+        });
+      });
+
+      function openCart() {
+        cartDrawer.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        closeCartBtn.focus();
+      }
+      function closeCart() {
+        cartDrawer.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      openCartBtn.addEventListener('click', openCart);
+      closeCartBtn.addEventListener('click', closeCart);
+      cartDrawer.addEventListener('click', (e) => {
+        if (e.target === cartDrawer) closeCart();
+      });
+
+      // =====================================================================
+      // WHATSAPP PREVIEW MODAL (USED BY BOTH CART & RESERVATION)
+      // =====================================================================
+      const waModal = document.getElementById('wa-preview-modal');
+      const closeWaModalBtn = document.getElementById('close-wa-modal-btn');
+      const waPreviewText = document.getElementById('wa-preview-text');
+      const waDirectLink = document.getElementById('wa-direct-link');
+      const waCopyBtn = document.getElementById('wa-copy-btn');
+
+      function openWaPreview(message) {
+        waPreviewText.textContent = message;
+        waDirectLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+        waModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        closeWaModalBtn.focus();
+      }
+
+      function closeWaPreview() {
+        waModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      closeWaModalBtn.addEventListener('click', closeWaPreview);
+      waModal.addEventListener('click', (e) => {
+        if (e.target === waModal) closeWaPreview();
+      });
+
+      waCopyBtn.addEventListener('click', () => {
+        const temp = document.createElement('textarea');
+        temp.value = waPreviewText.textContent;
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('Pesan WhatsApp berhasil disalin');
+        } catch (err) {
+          showToast('Gagal menyalin pesan');
+        } finally {
+          document.body.removeChild(temp);
+        }
+      });
+
+      // Cart Checkout -> WhatsApp Preview
+      checkoutWaBtn.addEventListener('click', () => {
+        if (cart.length === 0) return;
+        const name = cartCustomerName.value.trim() || 'Tamu KALA.SEDUH';
+        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const lines = cart.map((item) => `• ${item.name} (${item.qty}x) — ${formatIDR(item.price * item.qty)}`).join('\n');
+
+        const msg =
+          `Halo KALA.SEDUH, saya ingin memesan:\n\n` +
+          `${lines}\n\n` +
+          `Total Estimasi: ${formatIDR(total)}\n` +
+          `Nama: ${name}\n` +
+          `Tipe Pesanan: ${activeOrderType}\n\n` +
+          `Mohon konfirmasinya ya. Terima kasih!`;
+
+        closeCart();
+        openWaPreview(msg);
+      });
+
+      // =====================================================================
+      // RESERVATION FORM WITH INLINE VALIDATION
+      // =====================================================================
+      const resForm = document.getElementById('reservation-form');
+      const resName = document.getElementById('res-name');
+      const resGuests = document.getElementById('res-guests');
+      const resDatetime = document.getElementById('res-datetime');
+      const resArea = document.getElementById('res-area');
+      const resNameError = document.getElementById('res-name-error');
+      const resDatetimeError = document.getElementById('res-datetime-error');
+
+      resForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        if (!resName.value.trim()) {
+          resNameError.classList.remove('hidden');
+          valid = false;
+        } else {
+          resNameError.classList.add('hidden');
+        }
+
+        if (!resDatetime.value.trim()) {
+          resDatetimeError.classList.remove('hidden');
+          valid = false;
+        } else {
+          resDatetimeError.classList.add('hidden');
+        }
+
+        if (!valid) return;
+
+        const msg =
+          `Halo KALA.SEDUH, saya ingin reservasi meja:\n\n` +
+          `• Nama: ${resName.value.trim()}\n` +
+          `• Jumlah Tamu: ${resGuests.value}\n` +
+          `• Tanggal & Jam: ${resDatetime.value.trim()}\n` +
+          `• Pilihan Area: ${resArea.value}\n\n` +
+          `Mohon info ketersediaan mejanya. Terima kasih!`;
+
+        openWaPreview(msg);
+      });
+
+      // =====================================================================
+      // MOBILE MENU & ESC KEY SUPPORT
+      // =====================================================================
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      const menuOpenIcon = document.getElementById('menu-open-icon');
+      const menuCloseIcon = document.getElementById('menu-close-icon');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenuBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileNavDrawer.classList.toggle('hidden');
+        menuOpenIcon.classList.toggle('hidden');
+        menuCloseIcon.classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          mobileNavDrawer.classList.add('hidden');
+          menuOpenIcon.classList.remove('hidden');
+          menuCloseIcon.classList.add('hidden');
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (waModal.classList.contains('is-open')) closeWaPreview();
+          if (cartDrawer.classList.contains('is-open')) closeCart();
+        }
+      });
+
+      // Restore saved cart (if any)
+      try {
+        const savedCart = JSON.parse(localStorage.getItem('kala-seduh-cart') || '[]');
+        if (Array.isArray(savedCart)) {
+          cart = savedCart.filter((c) => MENU_ITEMS.some((m) => m.id === c.id) && c.qty > 0)
+            .map((c) => ({ ...MENU_ITEMS.find((m) => m.id === c.id), qty: c.qty }));
+        }
+      } catch (e) {}
+
+      // Initial Render
+      renderMenu('Semua');
+      renderCart();
+      updateTasteMatcher();
+    })();
+  </script>
+</body>
+</html>
